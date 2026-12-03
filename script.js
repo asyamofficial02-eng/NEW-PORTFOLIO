@@ -33,7 +33,7 @@ const portfolioData = [
 
     {
         title:
-            "Meta Ads Campaign",
+            "Meta Ads Fanpage",
 
         category:
             "advertising",
@@ -1422,3 +1422,287 @@ if (chartBars.length) {
     }
 
 }
+
+
+/* =========================================================
+   IOS RESPONSIVE DEVICE MODE
+========================================================= */
+
+(() => {
+    const root = document.documentElement;
+
+    function updateDeviceMode() {
+        const width = window.innerWidth;
+
+        let device = "imac";
+
+        if (width < 640) {
+            device = "iphone";
+        } else if (width < 1024) {
+            device = "ipad";
+        }
+
+        root.dataset.device = device;
+    }
+
+    updateDeviceMode();
+
+    window.addEventListener(
+        "resize",
+        updateDeviceMode,
+        { passive: true }
+    );
+})();
+
+
+/* =========================================================
+   IOS TOUCH FEEDBACK
+========================================================= */
+
+document.addEventListener("pointerdown", event => {
+    const target = event.target.closest(
+        "button, .portfolio-card, .glass-card, .service-card, .contact-card, .social-icon"
+    );
+
+    if (!target) return;
+
+    if (target.matches(":disabled")) return;
+
+    target.classList.add("ios-pressed");
+});
+
+document.addEventListener("pointerup", () => {
+    document.querySelectorAll(".ios-pressed").forEach(element => {
+        element.classList.remove("ios-pressed");
+    });
+});
+
+document.addEventListener("pointercancel", () => {
+    document.querySelectorAll(".ios-pressed").forEach(element => {
+        element.classList.remove("ios-pressed");
+    });
+});
+
+
+/* =========================================================
+   IOS NAVBAR ACTIVE STATE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelectorAll(
+        "#navbar .nav-link"
+    );
+
+    if (!navLinks.length) return;
+
+    function setActiveLink(hash) {
+        navLinks.forEach(link => {
+            const isActive = link.getAttribute("href") === hash;
+
+            link.classList.toggle("active", isActive);
+
+            if (isActive) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    // Default menu
+    setActiveLink("#about");
+
+    // Ketika menu diklik
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            setActiveLink(link.getAttribute("href"));
+        });
+    });
+
+    // Mengikuti section yang sedang terlihat
+    const sections = document.querySelectorAll(
+        "#about, #skills, #experience, #services, #portfolio"
+    );
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            const visibleSections = entries
+                .filter(entry => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+            if (visibleSections.length) {
+                setActiveLink(`#${visibleSections[0].target.id}`);
+            }
+        }, {
+            threshold: [0.25, 0.5, 0.75],
+            rootMargin: "-20% 0px -55% 0px"
+        });
+
+        sections.forEach(section => observer.observe(section));
+    }
+});
+
+
+/* =========================================================
+   IOS CURSOR SPOTLIGHT + 3D CARD TILT
+========================================================= */
+
+(() => {
+    const desktopQuery = window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!desktopQuery.matches || reducedMotion.matches) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+
+    const cardSelector = [
+        ".glass-card",
+        ".service-card",
+        ".portfolio-card",
+        ".contact-card"
+    ].join(",");
+
+    let activeCard = null;
+    let animationFrame = null;
+
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+
+    // Cursor spotlight
+    body.classList.add("cursor-active");
+
+    function updateSpotlight() {
+        root.style.setProperty("--cursor-x", `${pointerX}px`);
+        root.style.setProperty("--cursor-y", `${pointerY}px`);
+
+        animationFrame = null;
+    }
+
+    // Reset card tilt
+    function resetCard(card) {
+        if (!card) return;
+
+        card.classList.remove("card-tilting");
+        card.classList.add("card-resetting");
+
+        card.style.transform = "";
+        card.style.setProperty("--card-glow-x", "50%");
+        card.style.setProperty("--card-glow-y", "50%");
+
+        window.setTimeout(() => {
+            card.classList.remove("card-resetting");
+        }, 700);
+    }
+
+    // Apply 3D tilt
+    function tiltCard(card, event) {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const normalizedX = (x - centerX) / centerX;
+        const normalizedY = (y - centerY) / centerY;
+
+        // Maximum tilt: 7 degrees
+        const rotateY = normalizedX * 7;
+        const rotateX = normalizedY * -7;
+
+        // Cursor reflection position
+        const glowX = (x / rect.width) * 100;
+        const glowY = (y / rect.height) * 100;
+
+        card.classList.add("card-tilting");
+        card.classList.remove("card-resetting");
+
+        card.style.transform = `
+            perspective(1100px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-5px)
+        `;
+
+        card.style.setProperty("--card-glow-x", `${glowX}%`);
+        card.style.setProperty("--card-glow-y", `${glowY}%`);
+    }
+
+    // Track cursor movement
+    document.addEventListener("pointermove", event => {
+        if (!desktopQuery.matches || reducedMotion.matches) return;
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(updateSpotlight);
+        }
+
+        const card = event.target.closest(cardSelector);
+
+        if (card !== activeCard) {
+            if (activeCard) resetCard(activeCard);
+
+            activeCard = card;
+        }
+
+        if (activeCard) {
+            tiltCard(activeCard, event);
+        }
+    }, { passive: true });
+
+    // Reset when cursor leaves a card
+    document.addEventListener("pointerout", event => {
+        if (!activeCard) return;
+
+        const nextTarget = event.relatedTarget;
+
+        if (nextTarget && activeCard.contains(nextTarget)) return;
+
+        const previousCard = activeCard;
+        activeCard = null;
+
+        resetCard(previousCard);
+    });
+
+    // Hide spotlight when cursor leaves the page
+    document.addEventListener("pointerleave", () => {
+        body.classList.remove("cursor-active");
+
+        if (activeCard) {
+            resetCard(activeCard);
+            activeCard = null;
+        }
+    });
+
+    document.addEventListener("pointerenter", () => {
+        body.classList.add("cursor-active");
+    });
+
+    // Handle screen changes
+    desktopQuery.addEventListener("change", event => {
+        if (!event.matches) {
+            body.classList.remove("cursor-active");
+
+            if (activeCard) {
+                resetCard(activeCard);
+                activeCard = null;
+            }
+
+            document.querySelectorAll(cardSelector).forEach(card => {
+                card.style.transform = "";
+                card.classList.remove("card-tilting");
+            });
+        } else {
+            body.classList.add("cursor-active");
+        }
+    });
+})();
