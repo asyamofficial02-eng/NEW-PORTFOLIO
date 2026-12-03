@@ -2552,3 +2552,191 @@ footer {
         font-size: 11px !important;
     }
 }
+
+
+/* =========================================================
+   FINAL FIX — MOBILE IPHONE NAVBAR
+   Khusus mobile menu, tidak mengubah desktop navbar
+========================================================= */
+
+@media (max-width: 767px) {
+
+    /* Panel dropdown mobile */
+    #mobileMenu {
+        position: absolute !important;
+
+        top: 88px !important;
+        left: 16px !important;
+        right: 16px !important;
+
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        padding: 12px !important;
+
+        display: block !important;
+        box-sizing: border-box !important;
+
+        border: 1px solid rgba(255,255,255,.15) !important;
+        border-radius: 23px !important;
+
+        background: rgba(15, 20, 31, .88) !important;
+
+        backdrop-filter: blur(30px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+
+        box-shadow:
+            0 20px 60px rgba(0,0,0,.35),
+            inset 0 1px 0 rgba(255,255,255,.12) !important;
+
+        max-height: calc(100dvh - 110px);
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    /* PENTING: susun menu secara vertikal */
+    #mobileMenu nav {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        gap: 5px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Setiap menu */
+    #mobileMenu .mobile-link {
+        position: relative !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+
+        box-sizing: border-box !important;
+
+        padding: 13px 15px !important;
+        margin: 0 !important;
+
+        border: 1px solid transparent;
+        border-radius: 15px !important;
+
+        color: rgba(230,235,245,.78) !important;
+        font-size: 14px !important;
+        font-weight: 500;
+
+        text-align: left !important;
+        white-space: normal !important;
+
+        background: transparent !important;
+
+        transition:
+            background .35s cubic-bezier(.22,1,.36,1),
+            border-color .35s ease,
+            color .35s ease,
+            transform .35s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Glass hover */
+    #mobileMenu .mobile-link:hover,
+    #mobileMenu .mobile-link:focus-visible {
+        color: #ffffff !important;
+
+        background: rgba(255,255,255,.09) !important;
+        border-color: rgba(255,255,255,.13) !important;
+
+        transform: translateX(3px);
+    }
+
+    /* Menu yang sedang ditekan */
+    #mobileMenu .mobile-link:active {
+        transform: scale(.98);
+        background: rgba(115,245,192,.12) !important;
+    }
+
+    /* Tombol hubungi saya */
+    #mobileMenu .mobile-cta {
+        display: flex !important;
+        justify-content: center !important;
+
+        margin-top: 7px !important;
+
+        border-radius: 15px !important;
+        border: 1px solid rgba(115,245,192,.25) !important;
+
+        background: linear-gradient(
+            110deg,
+            #73f5c0,
+            #83b9ff
+        ) !important;
+
+        color: #07130f !important;
+        font-weight: 700 !important;
+    }
+
+    #mobileMenu .mobile-cta:hover {
+        background: linear-gradient(
+            110deg,
+            #8fffd2,
+            #a0caff
+        ) !important;
+
+        transform: translateY(-1px);
+    }
+
+    /* Tombol hamburger */
+    #menuButton {
+        flex-shrink: 0;
+        border-radius: 14px !important;
+
+        background: rgba(255,255,255,.06) !important;
+        border: 1px solid rgba(255,255,255,.15) !important;
+
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+
+        transition:
+            background .3s ease,
+            border-color .3s ease,
+            transform .3s ease;
+    }
+
+    #menuButton:active {
+        transform: scale(.92);
+        background: rgba(115,245,192,.13) !important;
+    }
+}
+
+/* Layar HP sangat kecil */
+@media (max-width: 380px) {
+    #mobileMenu {
+        left: 12px !important;
+        right: 12px !important;
+        padding: 10px !important;
+    }
+
+    #mobileMenu .mobile-link {
+        padding: 12px !important;
+        font-size: 13px !important;
+    }
+}
