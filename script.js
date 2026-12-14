@@ -39,7 +39,7 @@
             category: "achievement",
             type: "image",
             image: "assets/flex/SERTIFIKAT JAVASCRIPT ASYAM-dymasyogaf.webp",
-            description: "Sertifikat kepesertaan kursus online Cisco Networking Academy JavaScript Essentials 1."
+            description: "Sertifikat kepesertaan kursus online Cisco Networking Academy JavaScript Essentials 1 pada tanggal 20 Februari 2026."
         },
         {
             title: "Campaign Dashboard",
@@ -60,14 +60,14 @@
             category: "achievement",
             type: "image",
             image: "assets/flex/SERTIFIKAT SOLOLEARN ASYAM (1).webp",
-            description: "Sertifikat pelatihan online Web Development di SoloLearn."
+            description: "Sertifikat pelatihan online Web Development di SoloLearn pada tanggal 07 Maret 2026."
         },
         {
             title: "Creative Tech Project",
             category: "achievement",
             type: "image",
             image: "assets/flex/piag_Informatika - OPSI 2026 (1).webp",
-            description: "Piagam penghargaan olimpiade online informatika dalam event OPSI yang diselenggarakan oleh PUSKANAS pada tahun 2026."
+            description: "Piagam penghargaan olimpiade online informatika dalam event OPSI yang diselenggarakan oleh FOSNAS dan BHM pada tahun 2026."
         },
         {
             title: "Typography Portrait",
@@ -82,7 +82,7 @@
             type: "website",
             image: "assets/flex/Cuplikan layar 2026-09-03 134643-dymasyogaf.webp",
             url: "https://money-flow-rho-eight.vercel.app/",
-            description: "Website money tracker yang berguna buat semua kaum."
+            description: "Website money tracker yang berguna buat semua kalangan."
         }
     ];
 
